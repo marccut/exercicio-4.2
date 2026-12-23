@@ -4,7 +4,8 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 
 API = "http://localhost:8000"
-mcp = FastMCP("tarefas-mcp")
+# O autograde junta stderr ao stdout: logs INFO quebrariam o JSON do cliente.
+mcp = FastMCP("tarefas-mcp", log_level="WARNING")
 
 
 @mcp.tool()
